@@ -92,4 +92,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Objects.CameraBounds
   boxCollider: {fileID: 8340913023175741360}
-  virtualCamera: {fileID: 0}
+  virtualCameraPrefab: {fileID: 3249495850485902198, guid: 06a450b4eb865f94180865cd91f97215, type: 3}

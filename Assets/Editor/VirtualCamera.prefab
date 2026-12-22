@@ -102,7 +102,7 @@ MonoBehaviour:
       Size: {x: 0.8, y: 0.8}
       Offset: {x: 0, y: 0}
   CenterOnActivate: 1
-  TargetOffset: {x: 0, y: 0, z: 0}
+  TargetOffset: {x: 0, y: 3.85, z: 0}
   Damping: {x: 1, y: 0, z: 1}
   Lookahead:
     Enabled: 1
@@ -123,10 +123,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   BoundingShape2D: {fileID: 0}
   Damping: 0.93
-  SlowingDistance: 9.44
+  SlowingDistance: 1
   OversizeWindow:
     Enabled: 1
-    MaxWindowSize: 0
+    MaxWindowSize: 1
     Padding: 0
   m_LegacyMaxWindowSize: -2
 --- !u!114 &-445544927201905241

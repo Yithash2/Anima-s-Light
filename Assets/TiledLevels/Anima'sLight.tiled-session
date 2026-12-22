@@ -5,12 +5,12 @@
     },
     "activeFile": "Level 1.tmx",
     "expandedProjectPaths": [
-        ".",
-        "ObjectTemplate",
-        "Tilesets",
-        "ObjectTemplate/Decoration",
         "Rules",
-        "ObjectTemplate/Camera Shit"
+        ".",
+        "ObjectTemplate/Decoration",
+        "ObjectTemplate/Camera Shit",
+        "ObjectTemplate",
+        "Tilesets"
     ],
     "fileStates": {
         "32px Utitaries.tsx": {
@@ -30,18 +30,18 @@
         },
         "Level 1.tmx": {
             "expandedGroupLayers": [
-                44,
-                47,
+                46,
                 45,
                 57,
-                46,
-                48
+                44,
+                48,
+                47
             ],
-            "scale": 0.33,
-            "selectedLayer": 27,
+            "scale": 0.25,
+            "selectedLayer": 26,
             "viewCenter": {
-                "x": 3613.6363636363635,
-                "y": 34.84848484848476
+                "x": 2730,
+                "y": 2794
             }
         },
         "Level Selector Tile.tsx": {
@@ -118,8 +118,8 @@
             "scale": 2,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 256.25,
-                "y": 256
+                "x": 151.25,
+                "y": 190.5
             }
         },
         "Rules/TileTransition Rule Set.tmx": {
@@ -259,7 +259,7 @@
     "last.externalTilesetPath": "C:/Users/natha/Documents/GitHub/Anima-s-Light/Assets/TiledLevels/Tilesets",
     "last.imagePath": "C:/Users/natha/Documents/GitHub/Anima-s-Light/Assets/Textures/Tilemap",
     "last.objectTemplatePath": "C:/Users/natha/Documents/GitHub/Anima-s-Light/Assets/TiledLevels/ObjectTemplate/Camera Shit",
-    "last.objectTypesPath": "C:/Users/natha/Documents/GitHub/Anima-s-Light/Assets/TiledLevels/propertytypes.xml",
+    "last.objectTypesPath": "C:/Users/natha/Documents/Anima-s-Light/Assets/TiledLevels/propertytypes.xml",
     "map.fixedSize": false,
     "map.lastUsedFormat": "tmx",
     "map.tileHeight": 16,
@@ -273,7 +273,7 @@
         "Tilesets/TempleRoof.tsx"
     ],
     "project": "Anima'sLight.tiled-project",
-    "property.type": "bool",
+    "property.type": "string",
     "recentFiles": [
         "Tilesets/TempleRoof.tsx",
         "Tilesets/Temple Walls and Roof.tsx",

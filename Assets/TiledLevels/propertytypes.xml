@@ -5,9 +5,9 @@
  <objecttype name="Bush - 2" color="#00aa00"/>
  <objecttype name="Bush - 3" color="#00aa00"/>
  <objecttype name="CameraBounds" color="#a0a0a4">
+  <property name="CameraSize" type="float" default="0"/>
   <property name="Height" type="float" default="0"/>
   <property name="Length" type="float" default="0"/>
-  <property name="virtualCamera" type="object" default="0"/>
  </objecttype>
  <objecttype name="checkpoint" color="#00aa00">
   <property name="Id" type="string" default="-1"/>

@@ -8,20 +8,19 @@ namespace Objects
     {
         [SerializeField] private CinemachineCamera virtualCamera;
         [SerializeField] private CinemachineConfiner2D virtualConfiner;
-        
-        public float Size
+
+        private void Start()
         {
-            set => virtualCamera.Lens.OrthographicSize = value;
+            virtualCamera.Follow = virtualCamera.Follow ? virtualCamera.Follow :  PlayerStateMachine.Instance.transform;
         }
 
-        public GameObject Bounds
+        private void Update()
         {
-            set => virtualConfiner.BoundingShape2D = value.GetComponent<Collider2D>();
-        }
-
-        private void OnValidate()
-        {
-            virtualCamera.Follow = virtualCamera.Follow ? virtualCamera.Follow :  FindFirstObjectByType<PlayerStateMachine>().transform;
+            if (virtualCamera.isActiveAndEnabled)
+            {
+                virtualConfiner.InvalidateBoundingShapeCache();
+                virtualConfiner.InvalidateLensCache();
+            }
         }
     }
 } 

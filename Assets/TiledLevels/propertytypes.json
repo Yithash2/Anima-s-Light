@@ -1,32 +1,90 @@
 [
     {
         "color": "#ffffffff",
+        "drawFill": true,
+        "id": 3,
+        "members": [
+        ],
         "name": "Arrow",
-        "properties": [
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile"
         ]
     },
     {
         "color": "#ff00aa00",
+        "drawFill": true,
+        "id": 4,
+        "members": [
+        ],
         "name": "Bush - 1",
-        "properties": [
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile"
         ]
     },
     {
         "color": "#ff00aa00",
+        "drawFill": true,
+        "id": 5,
+        "members": [
+        ],
         "name": "Bush - 2",
-        "properties": [
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile"
         ]
     },
     {
         "color": "#ff00aa00",
+        "drawFill": true,
+        "id": 6,
+        "members": [
+        ],
         "name": "Bush - 3",
-        "properties": [
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 22,
+        "members": [
+            {
+                "name": "CameraSize",
+                "type": "float",
+                "value": 0
+            },
+            {
+                "name": "Height",
+                "type": "float",
+                "value": 0
+            },
+            {
+                "name": "Length",
+                "type": "float",
+                "value": 0
+            }
+        ],
+        "name": "CameraBounds",
+        "type": "class",
+        "useAs": [
+            "property",
+            "object",
+            "project"
         ]
     },
     {
         "color": "#ff00aa00",
-        "name": "checkpoint",
-        "properties": [
+        "drawFill": true,
+        "id": 7,
+        "members": [
             {
                 "name": "Id",
                 "type": "string",
@@ -37,12 +95,19 @@
                 "type": "bool",
                 "value": false
             }
+        ],
+        "name": "checkpoint",
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile"
         ]
     },
     {
         "color": "#ffa0a0a4",
-        "name": "Cobweb",
-        "properties": [
+        "drawFill": true,
+        "id": 19,
+        "members": [
             {
                 "name": "CanFallThrough",
                 "type": "bool",
@@ -53,12 +118,20 @@
                 "type": "int",
                 "value": 1
             }
+        ],
+        "name": "Cobweb",
+        "type": "class",
+        "useAs": [
+            "property",
+            "object",
+            "project"
         ]
     },
     {
         "color": "#ffffff00",
-        "name": "CustomLight",
-        "properties": [
+        "drawFill": true,
+        "id": 8,
+        "members": [
             {
                 "name": "Color",
                 "type": "color",
@@ -84,12 +157,19 @@
                 "type": "float",
                 "value": 1
             }
+        ],
+        "name": "CustomLight",
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile"
         ]
     },
     {
         "color": "#ffffffff",
-        "name": "FellesShadow",
-        "properties": [
+        "drawFill": true,
+        "id": 9,
+        "members": [
             {
                 "name": "IsFlipped",
                 "type": "bool",
@@ -100,12 +180,19 @@
                 "type": "float",
                 "value": 5
             }
+        ],
+        "name": "FellesShadow",
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile"
         ]
     },
     {
         "color": "#ffa0a0a4",
-        "name": "ForcedTeleporter",
-        "properties": [
+        "drawFill": true,
+        "id": 17,
+        "members": [
             {
                 "name": "Height",
                 "type": "float",
@@ -121,18 +208,33 @@
                 "type": "float",
                 "value": 0
             }
+        ],
+        "name": "ForcedTeleporter",
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile",
+            "project"
         ]
     },
     {
         "color": "#ff00ff00",
+        "drawFill": true,
+        "id": 1,
+        "members": [
+        ],
         "name": "JumpBooster",
-        "properties": [
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile"
         ]
     },
     {
         "color": "#ffffffff",
-        "name": "Light",
-        "properties": [
+        "drawFill": true,
+        "id": 2,
+        "members": [
             {
                 "name": "Color",
                 "type": "color",
@@ -143,12 +245,20 @@
                 "type": "float",
                 "value": 0
             }
+        ],
+        "name": "Light",
+        "type": "class",
+        "useAs": [
+            "property",
+            "object",
+            "project"
         ]
     },
     {
         "color": "#ff0055ff",
-        "name": "MovingWater",
-        "properties": [
+        "drawFill": true,
+        "id": 10,
+        "members": [
             {
                 "name": "Height",
                 "type": "float",
@@ -174,12 +284,19 @@
                 "type": "float",
                 "value": 0
             }
+        ],
+        "name": "MovingWater",
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile"
         ]
     },
     {
         "color": "#ffaa5500",
-        "name": "OneWayPlatform",
-        "properties": [
+        "drawFill": true,
+        "id": 11,
+        "members": [
             {
                 "name": "IsPassable",
                 "type": "bool",
@@ -190,23 +307,37 @@
                 "type": "float",
                 "value": 3
             }
+        ],
+        "name": "OneWayPlatform",
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile"
         ]
     },
     {
         "color": "#ff482400",
-        "name": "RandomHouse",
-        "properties": [
+        "drawFill": true,
+        "id": 12,
+        "members": [
             {
                 "name": "HouseIndex",
                 "type": "int",
                 "value": -1
             }
+        ],
+        "name": "RandomHouse",
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile"
         ]
     },
     {
         "color": "#ffff0000",
-        "name": "RandomMushroom",
-        "properties": [
+        "drawFill": true,
+        "id": 13,
+        "members": [
             {
                 "name": "MushroomIndex",
                 "type": "int",
@@ -222,12 +353,19 @@
                 "type": "float",
                 "value": 0
             }
+        ],
+        "name": "RandomMushroom",
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile"
         ]
     },
     {
         "color": "#ffa0a0a4",
-        "name": "RandomTree",
-        "properties": [
+        "drawFill": true,
+        "id": 14,
+        "members": [
             {
                 "name": "InFront",
                 "type": "bool",
@@ -238,12 +376,19 @@
                 "type": "int",
                 "value": -1
             }
+        ],
+        "name": "RandomTree",
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile"
         ]
     },
     {
         "color": "#ff0055ff",
-        "name": "Teleporter",
-        "properties": [
+        "drawFill": true,
+        "id": 15,
+        "members": [
             {
                 "name": "Height",
                 "type": "float",
@@ -259,6 +404,36 @@
                 "type": "float",
                 "value": 0
             }
+        ],
+        "name": "Teleporter",
+        "type": "class",
+        "useAs": [
+            "object",
+            "tile"
+        ]
+    },
+    {
+        "color": "#ffa0a0a4",
+        "drawFill": true,
+        "id": 20,
+        "members": [
+            {
+                "name": "Bounds",
+                "type": "object",
+                "value": 0
+            },
+            {
+                "name": "Size",
+                "type": "float",
+                "value": 15
+            }
+        ],
+        "name": "VirtualCamera",
+        "type": "class",
+        "useAs": [
+            "property",
+            "object",
+            "project"
         ]
     }
 ]

@@ -50,7 +50,7 @@ public class DashState : BaseState{
             if(-Mathf.Sign(_ctx.XInput) == Mathf.Sign(_ctx.Rb.linearVelocity.x) 
             && _ctx.XInput != 0 
             && _ctx.Rb.linearVelocity.x!=0){
-                _ctx.Rb.AddForce(new Vector2(5*_ctx.XInput,0));
+                _ctx.Rb.linearVelocity += new Vector2(5*_ctx.XInput,0) ;
             }
             
 

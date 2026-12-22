@@ -68,6 +68,11 @@
             "id": 22,
             "members": [
                 {
+                    "name": "CameraSize",
+                    "type": "float",
+                    "value": 0
+                },
+                {
                     "name": "Height",
                     "type": "float",
                     "value": 0
@@ -75,11 +80,6 @@
                 {
                     "name": "Length",
                     "type": "float",
-                    "value": 0
-                },
-                {
-                    "name": "virtualCamera",
-                    "type": "object",
                     "value": 0
                 }
             ],
