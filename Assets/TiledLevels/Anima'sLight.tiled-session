@@ -30,18 +30,18 @@
         },
         "Level 1.tmx": {
             "expandedGroupLayers": [
-                57,
-                48,
-                46,
                 44,
+                46,
+                45,
                 47,
-                45
+                57,
+                48
             ],
             "scale": 4,
             "selectedLayer": 3,
             "viewCenter": {
-                "x": 10814.625,
-                "y": 649.125
+                "x": 7934.25,
+                "y": 1216.375
             }
         },
         "Level Selector Tile.tsx": {
