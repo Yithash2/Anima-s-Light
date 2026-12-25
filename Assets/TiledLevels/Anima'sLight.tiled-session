@@ -5,12 +5,12 @@
     },
     "activeFile": "Level 1.tmx",
     "expandedProjectPaths": [
-        "Rules",
+        "ObjectTemplate",
         ".",
         "ObjectTemplate/Decoration",
-        "ObjectTemplate/Camera Shit",
-        "ObjectTemplate",
-        "Tilesets"
+        "Rules",
+        "Tilesets",
+        "ObjectTemplate/Camera Shit"
     ],
     "fileStates": {
         "32px Utitaries.tsx": {
@@ -30,18 +30,18 @@
         },
         "Level 1.tmx": {
             "expandedGroupLayers": [
-                46,
-                45,
                 57,
-                44,
                 48,
-                47
+                46,
+                44,
+                47,
+                45
             ],
-            "scale": 0.25,
-            "selectedLayer": 26,
+            "scale": 4,
+            "selectedLayer": 3,
             "viewCenter": {
-                "x": 2730,
-                "y": 2794
+                "x": 10814.625,
+                "y": 649.125
             }
         },
         "Level Selector Tile.tsx": {

@@ -1942,8 +1942,27 @@
      <property name="unity:SortingLayer" value="Décoration"/>
      <property name="unity:SortingOrder" type="int" value="-29"/>
      <property name="unity:ignore" value="Collision"/>
+     <property name="unity:layer" value="Water"/>
     </properties>
     <data encoding="csv">
+     <chunk x="672" y="32" width="16" height="16">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,3221225878,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,405,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,3221225878,405,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,405,405,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,405,405,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
      <chunk x="1040" y="32" width="16" height="16">
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -8090,6 +8109,7 @@
      <property name="unity:SortingLayer" value="Décoration"/>
      <property name="unity:SortingOrder" type="int" value="-9"/>
      <property name="unity:ignore" value="Collision"/>
+     <property name="unity:layer" value="Water"/>
     </properties>
     <data encoding="csv">
      <chunk x="1040" y="32" width="16" height="16">
@@ -37641,6 +37661,7 @@
     <property name="unity:SortingLayer" value="Foreground"/>
     <property name="unity:SortingOrder" type="int" value="-2"/>
     <property name="unity:ignore" value="Collision"/>
+    <property name="unity:layer" value="Water"/>
    </properties>
    <data encoding="csv">
     <chunk x="272" y="32" width="16" height="16">
@@ -39091,6 +39112,7 @@
     <property name="unity:SortingLayer" value="Foreground"/>
     <property name="unity:SortingOrder" type="int" value="0"/>
     <property name="unity:ignore" value="Collision"/>
+    <property name="unity:layer" value="Water"/>
    </properties>
    <data encoding="csv">
     <chunk x="800" y="64" width="16" height="16">
@@ -39324,9 +39346,9 @@
      <property name="Length" type="float" value="2196"/>
     </properties>
    </object>
-   <object id="389" type="CameraBounds" x="-3320" y="3120" width="3376" height="764">
+   <object id="389" type="CameraBounds" x="-3320" y="2932" width="3376" height="952">
     <properties>
-     <property name="CameraSize" type="float" value="13"/>
+     <property name="CameraSize" type="float" value="14"/>
      <property name="Height" type="float" value="764"/>
      <property name="Length" type="float" value="3376"/>
     </properties>
@@ -39385,7 +39407,7 @@
      <property name="Length" type="float" value="372"/>
     </properties>
    </object>
-   <object id="402" template="ObjectTemplate/Camera Shit/CameraBounds.tx" type="CameraBounds" x="4360" y="-1132" width="604" height="1812">
+   <object id="402" template="ObjectTemplate/Camera Shit/CameraBounds.tx" type="CameraBounds" x="4360" y="-1132" width="604" height="1760">
     <properties>
      <property name="CameraSize" type="float" value="13"/>
      <property name="Height" type="float" value="1812"/>
