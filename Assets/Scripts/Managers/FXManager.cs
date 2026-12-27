@@ -27,8 +27,7 @@ public class FXManager : MonoBehaviour
     }
 
     void Start(){
-        _hueShiftMaterial.TryGet(out _hueAdjustments);
-        _hueAdjustments.hueShift.value = 0f;
+        //_hueAdjustments.hueShift.value = 0f;
     }
 
     public void WaterTint(bool active){
@@ -38,7 +37,7 @@ public class FXManager : MonoBehaviour
 
     public void LerpHue(float lerpValue){
 
-        if (!_doHueShift) return;
+        /*if (!_doHueShift) return;
 
         lerpValue = Mathf.Clamp(lerpValue, 0, 1);
         
@@ -48,13 +47,22 @@ public class FXManager : MonoBehaviour
         
         float _hue = Mathf.Lerp(_targetHue,_originalHue, lerpValue);
         
-        _hueAdjustments.hueShift.value = _hue;
+        _hueAdjustments.hueShift.value = _hue;*/
+        
+        if(lerpValue < 0.5f)
+        {
+            _hueShiftMaterial.SetInt("_DoPaletteSwap", 1);
+        }
+        else
+        {
+            _hueShiftMaterial.SetInt("_DoPaletteSwap", 0);
+        }
     }
 
     bool _doHueShift = true;
     [SerializeField] Image _speedLineImage;
     [SerializeField] GameObject _waterTintFX;
 
-    [SerializeField] VolumeProfile _hueShiftMaterial;
+    [SerializeField] Material _hueShiftMaterial;
     ColorAdjustments _hueAdjustments;
 }

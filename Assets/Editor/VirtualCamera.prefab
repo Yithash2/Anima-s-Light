@@ -97,7 +97,7 @@ MonoBehaviour:
     ScreenPosition: {x: 0, y: 0.2319156}
     DeadZone:
       Enabled: 1
-      Size: {x: 0.25, y: 0.25}
+      Size: {x: 0.16, y: 0.33}
     HardLimits:
       Enabled: 1
       Size: {x: 0.84, y: 0.8}
@@ -107,7 +107,7 @@ MonoBehaviour:
   Damping: {x: 1, y: 0, z: 1}
   Lookahead:
     Enabled: 1
-    Time: 0.114
+    Time: 0.225
     Smoothing: 4.3
     IgnoreY: 0
 --- !u!114 &7006021965332229373

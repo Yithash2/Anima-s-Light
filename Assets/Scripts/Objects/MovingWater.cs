@@ -98,14 +98,15 @@ public class MovingWater : MonoBehaviour
     // Update is called once per frame
     void OnTriggerStay2D(Collider2D collider)
     {
-        if(collider.IsTouchingLayers(_waterLayer)){
-            StartCoroutine(AddforceAtEndOfFrame(collider.attachedRigidbody,_direction * _speed));
+        if(collider.IsTouchingLayers(_waterLayer))
+        {
+            StartCoroutine(AddforceAtEndOfFrame(collider.attachedRigidbody, _direction * _speed));
         }
     }
 
     IEnumerator AddforceAtEndOfFrame(Rigidbody2D rb, Vector2 force){
         yield return new WaitForEndOfFrame();
-        rb.AddForce(force) ;
+        rb.linearVelocity += force * Time.fixedDeltaTime ;
     }
 
 
