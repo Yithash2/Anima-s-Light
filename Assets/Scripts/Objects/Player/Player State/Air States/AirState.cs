@@ -15,7 +15,7 @@ public class AirState : BaseState
     {   
         if( _ctx.JumpPressed && _ctx.XInput != 0 && _ctx.CanDashInAir()){
             SetSubState(_factory.Dash()); 
-        }else if(_ctx.DivePerformed && _ctx.Rb.linearVelocity.y < 0){
+        }else if(_ctx.divePressed && _ctx.Rb.linearVelocity.y < 0){
             SetSubState(_factory.Dive());
         }else if(_ctx.XInput != 0){
             SetSubState(_factory.Controlling()); 

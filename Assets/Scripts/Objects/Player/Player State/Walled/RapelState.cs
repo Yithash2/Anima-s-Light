@@ -37,7 +37,7 @@ public class RapelState : BaseState{
 
     public override void CheckSwitchState()
     {
-        if(_ctx.DivePerformed){
+        if(_ctx.divePressed){
             SwitchState(_factory.Dive());
         }else if(_ctx.JumpPressed){
             SwitchState(_factory.WallJump());

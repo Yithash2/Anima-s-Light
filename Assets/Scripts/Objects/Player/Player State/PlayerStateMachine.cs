@@ -181,7 +181,7 @@ public class PlayerStateMachine : MonoBehaviour
     public AudioSource AudioSource {get {return _audioSource;}}
     public AudioClip[] AudioClips {get {return _audioClips;}}
     public float WallJumpCounter {get {return _wallJumpCounter;}set {_wallJumpCounter = value;}}
-    public bool DivePerformed {get {return _divePerformed;}}
+    public bool DivePerformed {get {return _divePerformed && !divePressed;}}
     public Animator Animator {get {return _animator;}}
     public AnimationClip[] Animations {get {return _animations;}}
     public float XInput {get {return _xInput;}}
@@ -561,6 +561,12 @@ public class PlayerStateMachine : MonoBehaviour
             return;
         }
         _divePerformed = ctx.performed;
+
+        if (!ctx.performed)
+        {
+            _divePressedBufferCounter = 0;
+            divePressed = false;
+        }
 
         if (ctx.started)
             divePressed = true;

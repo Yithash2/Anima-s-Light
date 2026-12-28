@@ -10,6 +10,8 @@ public class GroundSlamState : BaseState
 
     public override void EnterState()
     {
+        _ctx.divePressed = false;
+        
         _ctx._camera.IsDiving = true;
         if(!_ctx.IsAnimating("Respawn", _ctx.Animator)) _ctx.Animator.Play(_ctx.Animations[5].name);
 
@@ -45,7 +47,7 @@ public class GroundSlamState : BaseState
 
     public override void QuitState()
     {
-        if(Mathf.Sign(_ctx.XInput) == Mathf.Sign(initialVelocity) && _ctx.XInput != 0)_ctx.Rb.linearVelocity = new Vector2(initialVelocity, _ctx.Rb.linearVelocity.y/2);
+        if(_ctx.XInput != 0)_ctx.Rb.linearVelocity = new Vector2(initialVelocity, _ctx.Rb.linearVelocity.y/2);
 
         _stateTimeCounter = 0;
 
@@ -76,11 +78,13 @@ public class GroundSlamState : BaseState
             _ctx.AudioSource.clip = _ctx.AudioClips[2];
 
             _ctx.AudioSource.Play();
+            
+            _currentSuperState.InitialiseSubState();
 
             return;
         }
         
-        if (!_ctx.DivePerformed)
+        if (!(_ctx.DivePerformed || _ctx.divePressed))
         {
             _stateTimeCounter = 1;
             if (_ctx.XInput == 0)

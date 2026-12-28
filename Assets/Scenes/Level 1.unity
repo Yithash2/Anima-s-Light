@@ -1668,7 +1668,7 @@ MonoBehaviour:
   Damping: {x: 1, y: 0, z: 1}
   Lookahead:
     Enabled: 1
-    Time: 0.478
+    Time: 0.225
     Smoothing: 4.3
     IgnoreY: 0
 --- !u!1 &530925944
@@ -2160,6 +2160,7 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 2448023963129013785, guid: b8bc6e6007f867144964db6371eef947, type: 3}
     - {fileID: 6897061408692098921, guid: b8bc6e6007f867144964db6371eef947, type: 3}
+    - {fileID: 9176444637299887421, guid: b8bc6e6007f867144964db6371eef947, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

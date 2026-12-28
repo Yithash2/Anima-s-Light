@@ -55,24 +55,28 @@ Material:
     m_Ints: []
     m_Floats:
     - _Ajust: 2.74
-    - _DoPaletteSwap: 0
+    - _DoPaletteSwap: 1
     - _HueDistribution: 1
     - _HueShift: 0
+    - _InvertColor: 1
+    - _InvertSaturation: 0
+    - _InvertValue: 1
     - _NumberOfColors: 6
     - _QueueControl: 0
     - _QueueOffset: 0
     - _SaturationDistribution: -0.24
-    - _SaturationMult: 1.61
+    - _SaturationMult: 0.12
     - _SharpenOpacity: 0.4
     - _SharpenStrength: 0.5
     - _UseQuantizationOverPolterization: 0
-    - _ValueDistribution: 4.94
-    - _huePref: 1
-    - _saturationPref: 0.897
-    - _valueMulyAjustment: 1.1
-    - _valuePref: 0.78
+    - _ValueDistribution: 4.75
+    - _huePref: 0
+    - _saturationPref: 0.103
+    - _valueMulyAjustment: 1.83
+    - _valuePref: 0.22
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
+    - _InvertColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &3611856325427042384

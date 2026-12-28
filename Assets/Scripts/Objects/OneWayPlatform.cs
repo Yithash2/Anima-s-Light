@@ -49,7 +49,7 @@ public class OneWayPlatform : MonoBehaviour
         }
         else
         {
-            if (_isPassable && player.DivePerformed)
+            if (_isPassable && player.divePressed)
             {
                 // If player is diving, allow passing through by making collider a trigger
                 gameObject.layer = _platformNonActive;

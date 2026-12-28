@@ -58,7 +58,10 @@ Material:
     - _DoPaletteSwap: 1
     - _HueDistribution: 1
     - _HueShift: 0
-    - _NumberOfColors: 5
+    - _InvertColor: 0
+    - _InvertSaturation: 0
+    - _InvertValue: 0
+    - _NumberOfColors: 6
     - _QueueControl: 0
     - _QueueOffset: 0
     - _SaturationDistribution: -0.24
@@ -66,13 +69,14 @@ Material:
     - _SharpenOpacity: 0.4
     - _SharpenStrength: 0.5
     - _UseQuantizationOverPolterization: 0
-    - _ValueDistribution: 2.37
-    - _huePref: 0.95
-    - _saturationPref: 0.15
-    - _valueMulyAjustment: 1.25
-    - _valuePref: 0.36
+    - _ValueDistribution: 4.94
+    - _huePref: 1
+    - _saturationPref: 0.897
+    - _valueMulyAjustment: 1.1
+    - _valuePref: 0.78
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
+    - _InvertColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &3611856325427042384

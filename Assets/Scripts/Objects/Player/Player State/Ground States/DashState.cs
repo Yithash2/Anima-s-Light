@@ -101,7 +101,6 @@ public class DashState : BaseState{
             _stateTimeCounter = 100f;
         }else if(_ctx.divePressed && _stateTimeCounter >= _stateTimer *90/100 && !_ctx.IsTouchingGround())
         {
-            _ctx.divePressed = false;
             SwitchState(_factory.Dive());
         }else if(_stateTimeCounter >= _stateTimer){
             if(_ctx.IsTouchingGround()){
@@ -111,12 +110,6 @@ public class DashState : BaseState{
                     SwitchState(_factory.Running());
                 }else{
                     SwitchState(_factory.Iddle()); 
-                }
-            }else{
-                if(_ctx.XInput != 0){
-                    SwitchState(_factory.Controlling());
-                }else{
-                    SwitchState(_factory.Fall()); 
                 }
             }
         }  

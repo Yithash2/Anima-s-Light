@@ -71,6 +71,7 @@ public class JumpState : BaseState{
 
             if (canWallJump)
             {
+                _ctx.divePressed = false;
                 _stateTimeCounter = _stateTimer;  // End current jump
                 float adhesion = _ctx.GroundType.adhesion > 1 ? 1f : _ctx.GroundType.adhesion;
                 float wallJumpPush = Mathf.Abs(_ctx.Rb.linearVelocity.x) - _ctx.PlayerData.MaxSpeed > 0 ? _ctx.JumpPower + (Mathf.Abs(_ctx.Rb.linearVelocity.x) - _ctx.PlayerData.MaxSpeed - _ctx.GroundType.maxSpeedAddifier) : _ctx.JumpPower;
