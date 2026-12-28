@@ -18,6 +18,7 @@ public class JumpState : BaseState{
         _ctx.HitStop(30f, 0.1f);
 
         _stateTimeCounter = 0;
+        _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x, 0);
 
         if(!_ctx.IsAnimating("Respawn", _ctx.Animator)) _ctx.Animator.Play(_ctx.Animations[2].name);
         _ctx.AudioSource.clip = _ctx.AudioClips[0];
