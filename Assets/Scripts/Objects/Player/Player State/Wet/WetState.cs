@@ -13,8 +13,8 @@ public class WetState : BaseState
 
     public override void InitialiseSubState()
     {
-        if (_ctx.DivePressed && _ctx.XInput != 0 && _ctx.JumpPressed && _ctx.IsTouchingGround()) SetSubState(_factory.SeaDash());
-        else if(_ctx.XInput != 0 || !_ctx.JumpReleased || _ctx.DivePressed) SetSubState(_factory.Swimming());
+        if (_ctx.DivePerformed && _ctx.XInput != 0 && _ctx.JumpPressed && _ctx.IsTouchingGround()) SetSubState(_factory.SeaDash());
+        else if(_ctx.XInput != 0 || !_ctx.JumpReleased || _ctx.DivePerformed) SetSubState(_factory.Swimming());
         else SetSubState(_factory.Sinking());
 
         _ctx.FxManager.WaterTint(true);

@@ -36,12 +36,7 @@ public class WallJumpState : BaseState
     public override void UpdateState()
     {
         _stateTimeCounter += Time.deltaTime;
-
-        if(_ctx.IsCeilled() && !_hasCeilled && _ctx.JumpPressed){
-            _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x* 2f, -_ctx.Rb.linearVelocity.y* 1.5f); 
-            _stateTimeCounter = _stateTimer;
-            _hasCeilled = true;
-        }
+        
 
         if (_ctx.IsSpaced() || _ctx.IsTouchingGround())
         {
@@ -87,7 +82,7 @@ public class WallJumpState : BaseState
 
         _ctx.JumpPressed = false;
 
-        _ctx.BufferCounter = 0;
+        _ctx.JumpPressedBufferCounter = 0;
         _ctx.CoyoteCounter = _ctx.CoyoteTime + 1;
         
         float adhesion = _ctx.GroundType.adhesion > 1 || _ctx.GroundType.adhesion < 0 ? 1f : _ctx.GroundType.adhesion;

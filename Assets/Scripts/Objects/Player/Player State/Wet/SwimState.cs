@@ -35,7 +35,7 @@ public class SwimState : BaseState{
         }
 
         if (_ctx.JumpPressed) PressSwim();
-        if (!_ctx.JumpReleased || _ctx.DivePressed) Swim();
+        if (!_ctx.JumpReleased || _ctx.DivePerformed) Swim();
 
 
         _oldXInput = _ctx.XInput;
@@ -49,10 +49,10 @@ public class SwimState : BaseState{
     public override void CheckSwitchState()
     {
 
-        if (_ctx.DivePressed && _ctx.XInput != 0 && _ctx.JumpPressed && _ctx.IsTouchingGround())
+        if (_ctx.DashInput && _ctx.IsTouchingGround())
         {
             SwitchState(_factory.SeaDash());
-        }else if(_ctx.XInput == 0 && _ctx.JumpReleased && !_ctx.DivePressed)
+        }else if(_ctx.XInput == 0 && _ctx.JumpReleased && !_ctx.DivePerformed)
         {
             SwitchState(_factory.Sinking());
         }
@@ -80,7 +80,7 @@ public class SwimState : BaseState{
     {
         float yInput = 0;
         if (!_ctx.JumpReleased) yInput = 1;
-        else if (_ctx.DivePressed) yInput = -1;
+        else if (_ctx.DivePerformed) yInput = -1;
 
         Vector2 _direction = yInput * Vector2.up * (_ctx.PlayerData.MaxSpeed / _ctx.AccelerationTime);
         _ctx.Rb.linearVelocity += _direction * Time.fixedDeltaTime;
@@ -91,7 +91,7 @@ public class SwimState : BaseState{
     {
         float yInput = 0;
         if (!_ctx.JumpReleased) yInput = 1;
-        else if(_ctx.DivePressed) yInput = -1;
+        else if(_ctx.DivePerformed) yInput = -1;
 
         _ctx.Rb.linearVelocity = Vector2.Lerp(_ctx.Rb.linearVelocity, new Vector2(_ctx.Rb.linearVelocity.x, yInput * _ctx.PlayerData.MaxSpeed), 0.00002f * Time.deltaTime);
     }

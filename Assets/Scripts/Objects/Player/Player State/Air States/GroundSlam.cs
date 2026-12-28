@@ -59,38 +59,18 @@ public class GroundSlamState : BaseState
     public override void CheckSwitchState()
     {
 
-        if (_ctx.IsGrounded() && _ctx.XInput != 0 && _ctx.JumpPressed)
-        {
-            SwitchState(_factory.Dash());
-            return;
-        }
-
         if (_ctx.IsGrounded())
         {
-            _stateTimeCounter = 1;
-
-            if (_ctx.IsSpaced())
+            _stateTimeCounter = 2;
+            
+            if (_ctx.XInput != 0 && !_ctx.JumpReleased)
             {
-                if (_ctx.XInput == 0)
-                {
-                    SwitchState(_factory.Sinking());
-                }
+                if (_ctx.IsSpaced())
+                    SwitchState(_factory.SeaDash());
                 else
-                {
-                    SwitchState(_factory.Swimming());
-                }
-                return;
+                    SwitchState(_factory.Dash());
             }
-
-            if (_ctx.XInput == 0)
-            {
-                SwitchState(_factory.Iddle());
-            }
-            else
-            {
-                SwitchState(_factory.Running());
-            }
-
+            
             _ctx.AudioSource.loop = false;
 
             _ctx.AudioSource.clip = _ctx.AudioClips[2];
@@ -100,20 +80,7 @@ public class GroundSlamState : BaseState
             return;
         }
         
-        if (_ctx.IsSpaced() && !_ctx.DivePressed) {
-            _stateTimeCounter = 1;
-            if (_ctx.XInput == 0)
-            {
-                SwitchState(_factory.Sinking());
-            }
-            else
-            {
-                SwitchState(_factory.Swimming());
-            }
-            return;
-        }
-        
-        if (!_ctx.DivePressed)
+        if (!_ctx.DivePerformed)
         {
             _stateTimeCounter = 1;
             if (_ctx.XInput == 0)

@@ -46,7 +46,7 @@ public class Cobweb : MonoBehaviour
         PlayerStateMachine.Instance.stuck = true;
 
         float t = 0;
-        while (t < 0.5f && !PlayerStateMachine.Instance.DivePressed)
+        while (t < 0.5f && !PlayerStateMachine.Instance.DivePerformed)
         {
             t += Time.deltaTime;
             yield return null;
@@ -56,7 +56,7 @@ public class Cobweb : MonoBehaviour
 
         if (stopsGravity) PlayerStateMachine.Instance.Rb.gravityScale = gS;
         
-        if(PlayerStateMachine.Instance.DivePressed) PlayerStateMachine.Instance.ForceUpdateState();
+        if(PlayerStateMachine.Instance.DivePerformed) PlayerStateMachine.Instance.ForceUpdateState();
         
         if(allowedPassage!=-1 && _passageCounter >= allowedPassage) sprRend.enabled = false;
         

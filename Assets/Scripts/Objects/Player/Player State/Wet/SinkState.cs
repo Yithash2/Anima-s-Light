@@ -28,11 +28,11 @@ public class SinkState : BaseState
 
     public override void CheckSwitchState()
     {
-        if (_ctx.DivePressed && _ctx.XInput != 0 && _ctx.JumpPressed && _ctx.IsTouchingGround())
+        if (_ctx.DashInput && _ctx.IsTouchingGround())
         {
             SwitchState(_factory.SeaDash());
         }
-        else if (_ctx.XInput != 0 || !_ctx.JumpReleased || _ctx.DivePressed) { 
+        else if (_ctx.XInput != 0 || !_ctx.JumpReleased || _ctx.DivePerformed) { 
             
             SwitchState(_factory.Swimming()); 
         }

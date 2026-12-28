@@ -54,7 +54,7 @@ public class RunState : BaseState{
     public override void CheckSwitchState()
     {
         
-        if(_ctx.JumpPressed && _ctx.DivePressed){
+        if(_ctx.DashInput){
             SwitchState(_factory.Dash());
         }else if(_ctx.JumpPressed && _ctx.CanJump()){
             SwitchState(_factory.JumpStart());

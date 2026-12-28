@@ -15,7 +15,7 @@ public class AirState : BaseState
     {   
         if( _ctx.JumpPressed && _ctx.XInput != 0 && _ctx.CanDashInAir()){
             SetSubState(_factory.Dash()); 
-        }else if(_ctx.DivePressed && _ctx.Rb.linearVelocity.y < 0){
+        }else if(_ctx.DivePerformed && _ctx.Rb.linearVelocity.y < 0){
             SetSubState(_factory.Dive());
         }else if(_ctx.XInput != 0){
             SetSubState(_factory.Controlling()); 
@@ -35,8 +35,9 @@ public class AirState : BaseState
     public override void UpdateState()
     { 
 
-        if(_ctx.IsCeilled() && !_hasCeilled  && _ctx.JumpPressed){
-            _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x* 2f, -_ctx.Rb.linearVelocity.y* 1.5f); 
+        if(_ctx.GroundType.canHeadBoost && _ctx.IsCeilled() && !_hasCeilled  && _ctx.JumpReleased){
+            _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x* 1.5f, -_ctx.Rb.linearVelocity.y* 1.125f); 
+            _ctx.Rb.linearVelocity = new Vector2(Mathf.Clamp(_ctx.Rb.linearVelocity.x, -75, 75),_ctx.Rb.linearVelocity.y);  
             _hasCeilled = true;
         }
 

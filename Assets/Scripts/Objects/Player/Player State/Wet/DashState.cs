@@ -46,13 +46,6 @@ public class CDashState : BaseState{
 
         CheckSwitchState();
 
-
-        if (_ctx.IsCeilled() && !_hasCeilled && _ctx.JumpPressed){
-            _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x* 1.5f, -_ctx.Rb.linearVelocity.y* 1.5f); 
-            _ctx.HitStop(0f, 0.2f);
-            _hasCeilled = true;
-        }
-
         _ctx.Rb.linearDamping = Mathf.Lerp(0, 4, StateTimeCounter / StateTimer);
         
         if(Mathf.Abs(_ctx.Rb.linearVelocity.x) > 80){
@@ -88,10 +81,10 @@ public class CDashState : BaseState{
             }
 
             _stateTimeCounter = 100f;
-        }else if(_ctx.DivePressed && _ctx.JumpPressed && _ctx.IsGrounded() && _ctx.XInput != 0){ 
+        }else if(_ctx.DashInput && _ctx.IsGrounded()){ 
                 SwitchState(_factory.SeaDash());
         }else if(_stateTimeCounter >= _stateTimer){
-            if (!_ctx.JumpReleased || _ctx.XInput != 0 || _ctx.DivePressed){
+            if (!_ctx.JumpReleased || _ctx.XInput != 0 || _ctx.DivePerformed){
                 SwitchState(_factory.Swimming());
                 return;
             }
@@ -118,7 +111,7 @@ public class CDashState : BaseState{
 
         _ctx.CoyoteCounter = _ctx.CoyoteTime + 1;
         
-        _ctx.BufferCounter = 0;
+        _ctx.JumpPressedBufferCounter = 0;
        
         float gravity = Physics2D.gravity.y * _ctx.Rb.gravityScale;
 

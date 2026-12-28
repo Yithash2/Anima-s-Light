@@ -27,16 +27,6 @@ public class JumpState : BaseState{
 
         _ctx.AudioSource.Play();
 
-        if(_ctx.GroundType.canHeadBoost && _hasCeilled){
-            _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x* 1.5f, -_ctx.Rb.linearVelocity.y * 1.5f);
-            _hasCeilled = false;
-            _ctx.Rb.linearVelocity = new Vector2(Mathf.Clamp(_ctx.Rb.linearVelocity.x, -50, 50),_ctx.Rb.linearVelocity.y);   
-        }else{
-            _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x, 0);
-        }
-        
-
-
         HandleJumpStart();
         
     }
@@ -50,13 +40,11 @@ public class JumpState : BaseState{
             HandleJumpEnd();
         }else{
             
-            if(_ctx.GroundType.canHeadBoost && _ctx.IsCeilled() && !_ctx.JumpReleased && !_hasCeilled){
-                _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x* 1.5f, -_ctx.Rb.linearVelocity.y* 1.5f); 
+            /*if(_ctx.GroundType.canHeadBoost && _ctx.IsCeilled() && _ctx.JumpReleased && !_hasCeilled){
+                _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x* 1.25f, -_ctx.Rb.linearVelocity.y* 1.25f); 
                 _ctx.Rb.linearVelocity = new Vector2(Mathf.Clamp(_ctx.Rb.linearVelocity.x, -50, 50),_ctx.Rb.linearVelocity.y);  
                 _hasCeilled = true;
-            }else if(_ctx.JumpReleased  && _hasCeilled){
-                _hasCeilled = false;
-            }
+            }*/
         }
 
     }
@@ -73,14 +61,11 @@ public class JumpState : BaseState{
         
         if (_stateTimeCounter < _stateTimer)
         {
-            if (_ctx.IsGrounded() && _hasCeilled){
-                SwitchState(_factory.JumpStart());
-            }
 
             //Debug.Log(_ctx.JumppReleasedT);
             // Ensure player is pressing toward the wall and has enough x-velocity and y-velocity
             bool canWallJump = _ctx.IsWalled() &&
-                            _ctx.DivePressed;                            // Jump button has been released since last jump
+                            _ctx.divePressed;                            // Jump button has been released since last jump
                 
 
             if (canWallJump)
@@ -107,7 +92,10 @@ public class JumpState : BaseState{
             }
             else
             {
-                SwitchState(_factory.Running());
+                if(_ctx.DashInput)
+                    SwitchState(_factory.Dash());
+                else
+                    SwitchState(_factory.Running());
             }
         }
     }
@@ -124,7 +112,7 @@ public class JumpState : BaseState{
 
     void HandleJumpStart(){
 
-        _ctx.BufferCounter = 0;
+        _ctx.JumpPressedBufferCounter = 0;
         _ctx.JumpCount ++;
         _ctx.CoyoteCounter = _ctx.CoyoteTime + 1;
 

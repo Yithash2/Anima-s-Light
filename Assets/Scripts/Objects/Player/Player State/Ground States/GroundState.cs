@@ -24,7 +24,7 @@ public class GroundState : BaseState{
         _ctx.DashCounter = 100 ;
         _ctx.AirDashNumber = 0;
 
-        _ctx.BufferCounter = 0;
+        _ctx.JumpPressedBufferCounter = 0;
 
     }
 
@@ -52,9 +52,7 @@ public class GroundState : BaseState{
 
     public override void InitialiseSubState()
     {   
-        bool dashCondition = _ctx.JumpPressed && _ctx.DivePressed && _ctx.XInput != 0;
-        
-        if(dashCondition){
+        if(_ctx.DashInput){
             SetSubState(_factory.Dash());
         }else if(_ctx.JumpPressed && _ctx.CanJump()){
             SetSubState(_factory.JumpStart());

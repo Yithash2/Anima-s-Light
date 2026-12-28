@@ -405,7 +405,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   _ceilingCheck: {fileID: 6708720440473155711}
-  _ceilingCheckSize: {x: 0.4, y: 0.15}
+  _ceilingCheckSize: {x: 0.4, y: 0.09}
   wallCheck: {fileID: 5659014622266715217}
   wallSize: {x: 0.36, y: 0.6}
   wallLayer:

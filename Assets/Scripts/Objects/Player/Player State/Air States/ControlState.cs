@@ -63,7 +63,7 @@ public class ControlState : BaseState
             SwitchState(_factory.Dash());
             return;
         }
-        if (_ctx.DivePressed)
+        if (_ctx.DivePerformed)
         {
             SwitchState(_factory.Dive());
             return;

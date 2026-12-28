@@ -15,6 +15,10 @@ public class DashState : BaseState{
     float xCoord;
     public override void EnterState()
     {
+        _ctx.divePressed = false;
+        Debug.Log(_ctx.CanDashInAir());
+        
+        
         xCoord = _ctx.transform.position.x;
         
         _ctx.HitStop(50f, 0.3f);
@@ -32,12 +36,6 @@ public class DashState : BaseState{
         _ctx.AudioSource.Play();
 
         _ctx.Rb.linearVelocity = new Vector2(Mathf.Lerp(_ctx.Rb.linearVelocity.x, Mathf.Sign(_ctx.Rb.linearVelocity.x)*horizontalJumpForce, 0.25f), _ctx.Rb.linearVelocity.y);
-
-        if(_ctx.GroundType.canHeadBoost && _hasCeilled){
-            _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x* 1.5f, -_ctx.Rb.linearVelocity.y * 1.5f);
-            _hasCeilled = false;
-            _ctx.Rb.linearVelocity = new Vector2(Mathf.Clamp(_ctx.Rb.linearVelocity.x, -150, 150),_ctx.Rb.linearVelocity.y);   
-        }
 
         HandleJumpStart();
         
@@ -63,15 +61,12 @@ public class DashState : BaseState{
         }
 
         CheckSwitchState();
-
-
-        if (_ctx.IsCeilled() && !_hasCeilled && _ctx.JumpPressed){
-            _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x* 1.5f, -_ctx.Rb.linearVelocity.y* 1.5f); 
-            _ctx.HitStop(0f, 0.2f);
+        
+        if(_ctx.GroundType.canHeadBoost && _ctx.IsCeilled() && !_hasCeilled  && _ctx.JumpReleased){
+            _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x* 1.5f, -_ctx.Rb.linearVelocity.y* 1.125f); 
+            _ctx.Rb.linearVelocity = new Vector2(Mathf.Clamp(_ctx.Rb.linearVelocity.x, -150, 150),_ctx.Rb.linearVelocity.y);  
             _hasCeilled = true;
         }
-
-        
         
         if(Mathf.Abs(_ctx.Rb.linearVelocity.x) > 80){
             _ctx.Rb.linearVelocity = new Vector2(Mathf.Lerp(_ctx.Rb.linearVelocity.x, Mathf.Sign(_ctx.Rb.linearVelocity.x)*80, 0.125f), _ctx.Rb.linearVelocity.y);  
@@ -88,7 +83,7 @@ public class DashState : BaseState{
 
         _ctx.IsDashing = false;
 
-        Debug.Log($"You Bashed : {Mathf.Abs(xCoord - _ctx.transform.position.x)} Unit");
+        //Debug.Log($"You Bashed : {Mathf.Abs(xCoord - _ctx.transform.position.x)} Unit");
 
     }
 
@@ -104,9 +99,9 @@ public class DashState : BaseState{
             }
 
             _stateTimeCounter = 100f;
-        }else if(_ctx.DivePressed && _ctx.JumpPressed && _ctx.IsGrounded() && _ctx.XInput != 0){ 
-                SwitchState(_factory.Dash());
-        }else if(_ctx.DivePressed && _stateTimeCounter >= _stateTimer *90/100 && !_ctx.IsTouchingGround()){
+        }else if(_ctx.divePressed && _stateTimeCounter >= _stateTimer *90/100 && !_ctx.IsTouchingGround())
+        {
+            _ctx.divePressed = false;
             SwitchState(_factory.Dive());
         }else if(_stateTimeCounter >= _stateTimer){
             if(_ctx.IsTouchingGround()){
@@ -146,7 +141,7 @@ public class DashState : BaseState{
 
         _ctx.CoyoteCounter = _ctx.CoyoteTime + 1;
         
-        _ctx.BufferCounter = 0;
+        _ctx.JumpPressedBufferCounter = 0;
        
         float gravity = Physics2D.gravity.y * _ctx.Rb.gravityScale;
 

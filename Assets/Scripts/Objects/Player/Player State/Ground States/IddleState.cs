@@ -30,12 +30,14 @@ public class IddleState : BaseState
     public override void CheckSwitchState()
     {
 
-        if(_ctx.JumpPressed && _ctx.CanJump()){
+        if(_ctx.DashInput)
+        {
+            SwitchState(_factory.Dash());
+        }else if(_ctx.JumpPressed && _ctx.CanJump()){
             SwitchState(_factory.JumpStart());
-            }
-        else if(_ctx.XInput != 0){
+        }else if(_ctx.XInput != 0){
             SwitchState(_factory.Running());
-        }else if(_ctx.JumpPressed && _ctx.DivePressed) SwitchState(_factory.Dash());
+        }
         
          
         

@@ -33,7 +33,7 @@ public class JumpBoostersPowerUp : MonoBehaviour
     {
         if (collider.CompareTag(playerTag) && _isActivated)
         {
-            Player.BufferCounter = 0;
+            Player.JumpPressedBufferCounter = 0;
             //if (Player.Rb.velocity.y < 0) Player.Rb.velocity = new Vector2(Player.Rb.velocity.x, Player.Rb.velocity.y / 2f);
             Player.ResetJump();
             _jumpCounter = 0;

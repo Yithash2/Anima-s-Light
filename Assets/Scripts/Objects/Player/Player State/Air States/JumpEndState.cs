@@ -25,7 +25,7 @@ public class JumpEndState : BaseState{
 
     public override void CheckSwitchState()
     {
-        if(_ctx.DivePressed){
+        if(_ctx.DivePerformed){
             SwitchState(_factory.Dive());
         }else if(_ctx.XInput == 0){
             SwitchState(_factory.Fall());
