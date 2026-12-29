@@ -3,14 +3,14 @@
         "height": 4300,
         "width": 2
     },
-    "activeFile": "Level 1.tmx",
+    "activeFile": "Demo 1.tmx",
     "expandedProjectPaths": [
+        "ObjectTemplate",
+        "Tilesets",
+        ".",
         "ObjectTemplate/Camera Shit",
         "ObjectTemplate/Decoration",
-        ".",
-        "Rules",
-        "Tilesets",
-        "ObjectTemplate"
+        "Rules"
     ],
     "fileStates": {
         "32px Utitaries.tsx": {
@@ -25,22 +25,39 @@
         "Bushes.tsx": {
             "scaleInDock": 1
         },
+        "Demo 1.tmx": {
+            "scale": 1,
+            "selectedLayer": 3,
+            "viewCenter": {
+                "x": 3840.5,
+                "y": -1920
+            }
+        },
+        "Demo 2.tmx": {
+            "scale": 0.19614955357142855,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": -512.3641536273117,
+                "y": 127.45376955903271
+            }
+        },
         "Gothic Pillar.tsx": {
             "scaleInDock": 1
         },
         "Level 1.tmx": {
             "expandedGroupLayers": [
-                44,
+                48,
                 45,
-                57,
+                44,
+                47,
                 46,
-                47
+                57
             ],
-            "scale": 1.5,
-            "selectedLayer": 14,
+            "scale": 0.0625,
+            "selectedLayer": 18,
             "viewCenter": {
-                "x": 1903.6666666666665,
-                "y": 984.3333333333333
+                "x": 7824,
+                "y": 5272
             }
         },
         "Level Selector Tile.tsx": {
@@ -269,23 +286,25 @@
         "Rules/Temple Roof Rule Set.tmx",
         "Tilesets/Temple_Pillar.tsx",
         "Tilesets/Temple Walls and Roof.tsx",
-        "Tilesets/TempleRoof.tsx"
+        "Tilesets/TempleRoof.tsx",
+        "Demo 1.tmx",
+        "Demo 2.tmx"
     ],
     "project": "Anima'sLight.tiled-project",
     "property.type": "string",
     "recentFiles": [
-        "Tilesets/TempleRoof.tsx",
-        "Tilesets/Temple Walls and Roof.tsx",
-        "Tilesets/Temple_Pillar.tsx",
-        "Rules/Temple Roof Rule Set.tmx",
         "Rules/Temple Rule Set.tmx",
+        "Rules/Temple Roof Rule Set.tmx",
+        "Tilesets/Temple_Pillar.tsx",
+        "Tilesets/Temple Walls and Roof.tsx",
+        "Demo 2.tmx",
+        "Tilesets/TempleRoof.tsx",
         "Level 1.tmx",
+        "Demo 1.tmx",
         "Tilesets/SimpleWeb.tsx",
         "Rules/Autotile Rule Set.tmx",
         "Rules/Prison_Ruleset.tmx",
-        "Rules/Gothic Pillars Rule Set.tmx",
-        "Rules/Cave Ruleset.tmx",
-        "Tilesets/Webs.tsx"
+        "Rules/Gothic Pillars Rule Set.tmx"
     ],
     "tileset.lastUsedFilter": "Fichiers de jeu de tuiles Tiled (*.tsx *.xml)",
     "tileset.lastUsedFormat": "tsx",

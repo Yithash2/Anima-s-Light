@@ -16,6 +16,7 @@ public class PlayerDateScriptableObject : ScriptableObject
     [Header ("Timers")]
     [SerializeField] float _wallJumpControlTime;
     float _wallJumpCounter;
+    [SerializeField] float _wallJumpComboTime = 1;
     #endregion
     
     #region Run
@@ -30,6 +31,8 @@ public class PlayerDateScriptableObject : ScriptableObject
     #endregion
 
     #region Get Sets
+
+    public float WallJumpComboTime => _wallJumpComboTime;
     public float WallJumpControlTime {get {return _wallJumpControlTime;} }
     public float GroundSlamMult {get {return groundSlamMult;}}
     public float SlideSpeed {get {return slideSpeed;}}

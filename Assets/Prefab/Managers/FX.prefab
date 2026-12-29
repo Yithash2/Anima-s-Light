@@ -78,7 +78,7 @@ MonoBehaviour:
   m_PixelsPerUnitMultiplier: 1
 --- !u!95 &1113939539664917023
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -92,6 +92,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -278,6 +279,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 1478260405
@@ -337,4 +339,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _speedLineImage: {fileID: 7887942635446048158}
   _waterTintFX: {fileID: 8385367325487586944}
-  _hueShiftMaterial: {fileID: 11400000, guid: 7e4324657238bfd43ae170d04721b542, type: 2}
+  _hueShiftMaterial: {fileID: 2100000, guid: eddbd5a9e26eeea4d9cb6eaa381f3749, type: 2}

@@ -15,7 +15,7 @@ public class GroundState : BaseState{
         _ctx.IsWallJumping = false;
 
         if (_currentSubState != null)
-        _currentSubState.CheckSwitchState();
+            _currentSubState.CheckSwitchState();
 
 
         if(!_ctx.IsAnimating("Respawn", _ctx.Animator)) _ctx.Animator.Play(_ctx.Animations[0].name);
@@ -42,7 +42,6 @@ public class GroundState : BaseState{
 
     public override void CheckSwitchState()
     {
-        
         if(_ctx.IsSpaced()){
             SwitchState(_factory.Wet());
         }else if(!_ctx.IsGrounded()){

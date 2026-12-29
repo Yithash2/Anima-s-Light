@@ -10,7 +10,7 @@ public class GroundSlamState : BaseState
 
     public override void EnterState()
     {
-        _ctx.divePressed = false;
+        //_ctx.divePressed = false;
         
         _ctx._camera.IsDiving = true;
         if(!_ctx.IsAnimating("Respawn", _ctx.Animator)) _ctx.Animator.Play(_ctx.Animations[5].name);
@@ -65,7 +65,7 @@ public class GroundSlamState : BaseState
         {
             _stateTimeCounter = 2;
             
-            if (_ctx.XInput != 0 && !_ctx.JumpReleased)
+            if (_ctx.XInput != 0 && _ctx.JumpPressed)
             {
                 if (_ctx.IsSpaced())
                     SwitchState(_factory.SeaDash());

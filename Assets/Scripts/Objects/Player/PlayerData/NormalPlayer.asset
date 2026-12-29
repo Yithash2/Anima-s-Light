@@ -26,4 +26,4 @@ MonoBehaviour:
   airDecceleration: 0.05
   _maxSpeed: 20
   _linearDrag: 0
-  <ReleaseCoyoteTimer>k__BackingField: 0.8
+  <ReleaseCoyoteTimer>k__BackingField: 0.4

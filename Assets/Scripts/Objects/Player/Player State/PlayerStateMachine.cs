@@ -64,7 +64,6 @@ public class PlayerStateMachine : MonoBehaviour
     float _jumpPressedBufferCounter;
     float _divePressedBufferCounter;
     float _releaseBufferCounter;
-    float _wallJumpCounter = 10000;
     [SerializeField] float _coyoteTime;
 
     [SerializeField] float _drowningTime = 10;
@@ -92,7 +91,7 @@ public class PlayerStateMachine : MonoBehaviour
     //Inputs
     bool _jumpPressed;
     bool _jumpReleased;
-    bool _jumpReleasedR;
+    public bool jumpPerformed;
 
     bool _isJumping;
     bool _isDashing;
@@ -148,7 +147,6 @@ public class PlayerStateMachine : MonoBehaviour
     #region Get Sets
     public FXManager FxManager{get {return _fxManager;}}
     public bool HasWallJumpCombo{get {return _hasWallJumpCombo;}}
-    public bool WallJumpCombo {get {return _wallJumpCombo;} set{_wallJumpCombo = value;}}
     public int AirDashNumber{get {return _numberOfAirDash;} set{_numberOfAirDash = value;}}
     public float JumpPower {get { return _jumpPower;} set { _jumpPower = value;}}
     public float DashCounter {get{return _airDashCounter;} set {_airDashCounter = value;}} 
@@ -156,10 +154,7 @@ public class PlayerStateMachine : MonoBehaviour
     public Animator BubbleAnimator {get {return _bubbleAnimator;}}
     public float DrowningCounter {get { return _drowningCounter; }set { _drowningCounter = value;}}
     public float DrowningTime {get { return _drowningTime;}}
-    public float StoredVelocityResetCounter {get {return _platformCoyoteCounter;}set {_platformCoyoteCounter = value;}}
-    public Vector2 PlatformAcceleration {get { return new Vector2(_platformAccelerationX, _platformAccelerationY);}set { _platformAccelerationX = value.x; _platformAccelerationY = value.y; } }
     public Vector2 StoredVelocity {get { return new Vector2(_latePlatformVelocityX, _latePlatformVelocityY);}set { _latePlatformVelocityX = value.x; _latePlatformVelocityY = value.y; } }
-    public bool IsOnMovingPlatform {get {return _isOnMovingPlatform;}set { _isOnMovingPlatform = value;} }
     public bool DashInput
     {
         get { return divePressed && _jumpPressed && XInput != 0; }
@@ -176,16 +171,13 @@ public class PlayerStateMachine : MonoBehaviour
     }
     public float PlatformVelocityX {get {return _platformVelocityX;} set{_platformVelocityX = value;}}
     public float PlatformVelocityY {get {return _platformVelocityY;} set{_platformVelocityY = value;}}
-    public int NumberOfJumps {get {return _numberOfJumps;} set{_numberOfJumps = value;}}
     public int JumpCount {get {return _jumpCount;} set{_jumpCount = value;}}
     public AudioSource AudioSource {get {return _audioSource;}}
     public AudioClip[] AudioClips {get {return _audioClips;}}
-    public float WallJumpCounter {get {return _wallJumpCounter;}set {_wallJumpCounter = value;}}
     public bool DivePerformed {get {return _divePerformed && !divePressed;}}
     public Animator Animator {get {return _animator;}}
     public AnimationClip[] Animations {get {return _animations;}}
     public float XInput {get {return _xInput;}}
-    public bool JumpReleased {get {return _jumpReleasedR;}}
     public Rigidbody2D Rb {get {return _rb;}set {_rb = value;}}
     public float GravityScale {get {return _gravityScale;}}
     public bool IsJumping {get {return _isJumping;} set{_isJumping = value;}}
@@ -198,7 +190,7 @@ public class PlayerStateMachine : MonoBehaviour
     public BaseState CurrentState {get {return _currentState;} set { _currentState = value;}}
     public Transform PlayerTransform {get {return _playerTransform;}}
     public bool IsDead {get {return _isDead;} set {_isDead = value;}}
-    public bool JumppReleasedT { get { return _jumpReleased; } }
+    public bool JumpReleased { get { return _jumpReleased; } }
 
     public int NumberOfTimeStopped { get; private set; }
     [SerializeField] private float _timeStopCooldownTimer = 5;
@@ -528,20 +520,23 @@ public class PlayerStateMachine : MonoBehaviour
             _jumpPressed = false;
             _jumpReleased = false;
             return; 
-           }
+        }
+
+        jumpPerformed = ctx.performed;
 
         if (ctx.started)
         {
             _jumpPressedBufferCounter = 0;
             _jumpPressed = true;
+            _jumpReleased = false;
         }
 
         if (ctx.canceled)
         {
+            _releaseBufferCounter = 0;
+            _jumpPressed = false;
             _jumpReleased = true;
         }
-
-        _jumpReleasedR = ctx.canceled;
 
     }
     
@@ -572,18 +567,19 @@ public class PlayerStateMachine : MonoBehaviour
             divePressed = true;
     }
     
-    public void StartWallJumpComboCoroutine(float time){
-        StartCoroutine(WallJumpComboCoroutine(time));
+    public void StartWallJumpComboCoroutine()
+    {
+        StartCoroutine(WallJumpComboCoroutine());
     }
 
-    IEnumerator WallJumpComboCoroutine(float time){
+    IEnumerator WallJumpComboCoroutine(){
         _hasWallJumpCombo = true;
-        yield return new WaitForSeconds(time);
+        yield return new WaitForSeconds(PlayerData.WallJumpComboTime);
         _hasWallJumpCombo = false;
     }
     
     void Inputs(){
-        if(_jumpPressed && !IsGrounded() && !IsWalled()){
+        if(_jumpPressed){
             if(_jumpPressedBufferCounter < bufferTime){
                 _jumpPressedBufferCounter += Time.deltaTime;
             }else{
@@ -652,7 +648,7 @@ public class PlayerStateMachine : MonoBehaviour
     }
 
     public bool IsGrounded(){
-        if(_coyoteCounter <= _coyoteTime){
+        if(_coyoteCounter < _coyoteTime){
             try{
                 if(!Physics2D.OverlapBox(_groundCheck.position, _checkSize, 0, GroundLayer).CompareTag("MovingPlatform")){
                     _platformVelocityX = 0;
@@ -704,8 +700,6 @@ public class PlayerStateMachine : MonoBehaviour
         }else{
             _numberOfAirDash = 1;
         }
-
-        //Debug.Log(_airDashCounter.ToString() + ","+ _numberOfAirDash.ToString());
     }
 
     public bool CanAutoStep()

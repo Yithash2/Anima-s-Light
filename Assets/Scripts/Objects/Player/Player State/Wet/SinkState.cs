@@ -32,7 +32,7 @@ public class SinkState : BaseState
         {
             SwitchState(_factory.SeaDash());
         }
-        else if (_ctx.XInput != 0 || !_ctx.JumpReleased || _ctx.DivePerformed) { 
+        else if (_ctx.XInput != 0 || _ctx.jumpPerformed || _ctx.DivePerformed) { 
             
             SwitchState(_factory.Swimming()); 
         }

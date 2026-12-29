@@ -16,7 +16,7 @@ public class DashState : BaseState{
     public override void EnterState()
     {
         _ctx.divePressed = false;
-        Debug.Log(_ctx.CanDashInAir());
+        //Debug.Log(_ctx.CanDashInAir());
         
         
         xCoord = _ctx.transform.position.x;
@@ -90,12 +90,12 @@ public class DashState : BaseState{
     public override void CheckSwitchState()
     {
         if(_ctx.IsWalled()){
-            if(!_ctx.JumpReleased){
+            if(_ctx.jumpPerformed){
                 _ctx.Rb.linearVelocity = new Vector2(0,horizontalJumpForce/5 );
                 _ctx.DashCounter = 0;
-                _ctx.StartWallJumpComboCoroutine(0.5f);
-                _ctx.WallJumpCombo = true;
+                _ctx.StartWallJumpComboCoroutine();
                 SwitchState(_factory.WallJump());
+                _ctx.JumpPressed = false;
             }
 
             _stateTimeCounter = 100f;
@@ -131,7 +131,6 @@ public class DashState : BaseState{
         _ctx.IsDashing = true;
 
         _ctx.DashCounter = 100000;
-
         _ctx.CoyoteCounter = _ctx.CoyoteTime + 1;
         
         _ctx.JumpPressedBufferCounter = 0;

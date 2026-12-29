@@ -12,7 +12,7 @@ public class AirState : BaseState
     bool _hasCeilled;
 
     public override void InitialiseSubState()
-    {   
+    {
         if( _ctx.JumpPressed && _ctx.XInput != 0 && _ctx.CanDashInAir()){
             SetSubState(_factory.Dash()); 
         }else if(_ctx.divePressed && _ctx.Rb.linearVelocity.y < 0){

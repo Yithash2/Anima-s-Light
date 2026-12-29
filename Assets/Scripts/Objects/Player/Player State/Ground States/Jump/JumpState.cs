@@ -26,6 +26,8 @@ public class JumpState : BaseState{
         _ctx.AudioSource.pitch = Mathf.Pow(2, Random.Range(0, 8f)/12);
         _ctx.Rb.gravityScale = _ctx.GravityScale * _ctx.PlayerData.GravityMult;
 
+        _ctx.CoyoteCounter = _ctx.CoyoteTime;
+
         _ctx.AudioSource.Play();
 
         HandleJumpStart();
@@ -76,9 +78,7 @@ public class JumpState : BaseState{
                 float adhesion = _ctx.GroundType.adhesion > 1 ? 1f : _ctx.GroundType.adhesion;
                 float wallJumpPush = Mathf.Abs(_ctx.Rb.linearVelocity.x) - _ctx.PlayerData.MaxSpeed > 0 ? _ctx.JumpPower + (Mathf.Abs(_ctx.Rb.linearVelocity.x) - _ctx.PlayerData.MaxSpeed - _ctx.GroundType.maxSpeedAddifier) : _ctx.JumpPower;
                 _ctx.Rb.linearVelocity = new Vector2(0, wallJumpPush * adhesion);  // Apply WallJump force
-                _ctx.StartWallJumpComboCoroutine(1);
-                _ctx.WallJumpCombo = true;
-
+                _ctx.StartWallJumpComboCoroutine();
                 _ctx._camera.ResetPostion();
                 SwitchState(_factory.WallJump());  // Switch to WallJump state
 
@@ -86,7 +86,7 @@ public class JumpState : BaseState{
             }
         }
         // Check ground condition to switch to idle or running
-        else if (_ctx.IsGrounded())
+        else if (_ctx.IsTouchingGround())
         {
             if (_ctx.XInput == 0)
             {
@@ -99,6 +99,10 @@ public class JumpState : BaseState{
                 else
                     SwitchState(_factory.Running());
             }
+        }
+        else
+        {
+            _currentSuperState.InitialiseSubState();
         }
     }
 
@@ -136,7 +140,7 @@ public class JumpState : BaseState{
 
     void HandleJumpEnd(){
         _ctx.IsJumping = false;
-        _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x,_ctx.Rb.linearVelocity.y/1.5f);
+        _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x,_ctx.Rb.linearVelocity.y/2f);
     }
 
     

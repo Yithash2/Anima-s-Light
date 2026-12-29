@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="1" nextlayerid="10" nextobjectid="129">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="1" nextlayerid="10" nextobjectid="129">
  <tileset firstgid="1" source="Tilesets/mini_deny_tilemap5.tsx"/>
  <tileset firstgid="273" source="Tilesets/Spikes.tsx"/>
  <tileset firstgid="282" source="Tilesets/Deny Phase 1-2 Transition.tsx"/>
@@ -6183,7 +6183,7 @@
   <object id="111" template="ObjectTemplate/Decoration/RandomTree.tx" x="7560" y="-3124"/>
   <object id="114" template="ObjectTemplate/Decoration/RandomTree.tx" x="7172" y="-3116"/>
   <object id="115" template="ObjectTemplate/Decoration/RandomTree.tx" x="7984" y="-3116"/>
-  <object id="116" template="ObjectTemplate/Checkpoint.tx" x="2108" y="208"/>
+  <object id="116" template="ObjectTemplate/Checkpoint.tx" x="2128" y="208"/>
   <object id="117" template="ObjectTemplate/Checkpoint.tx" x="3940" y="0"/>
   <object id="118" template="ObjectTemplate/Checkpoint.tx" x="3868" y="-784"/>
   <object id="119" template="ObjectTemplate/Checkpoint.tx" x="5284" y="-2000"/>
@@ -6210,6 +6210,11 @@
  </objectgroup>
  <layer id="6" name="Water" width="30" height="20" opacity="0.35">
   <properties>
+   <property name="custom:material" value="water"/>
+   <property name="unity:IsTrigger" type="bool" value="true"/>
+   <property name="unity:SortingLayer" value="Décoration"/>
+   <property name="unity:SortingOrder" type="int" value="20"/>
+   <property name="unity:collision" value="Tilemap"/>
    <property name="unity:ignore" value="Collision"/>
    <property name="unity:layer" value="Water"/>
   </properties>
@@ -7359,6 +7364,9 @@
  </layer>
  <layer id="3" name="ground" width="30" height="20">
   <properties>
+   <property name="unity:SortingLayer" value="Floor"/>
+   <property name="unity:SortingOrder" type="int" value="20"/>
+   <property name="unity:collision" value="Tilemap"/>
    <property name="unity:ignore" value="Collision"/>
    <property name="unity:layer" value="Ground"/>
   </properties>
@@ -12893,7 +12901,11 @@
  </layer>
  <layer id="4" name="Spikes" width="30" height="20">
   <properties>
+   <property name="unity:SortingLayer" value="Floor"/>
+   <property name="unity:SortingOrder" type="int" value="9"/>
+   <property name="unity:collision" value="Tilemap"/>
    <property name="unity:ignore" value="Collision"/>
+   <property name="unity:layer" value="Deadly"/>
    <property name="unity:tag" value="Deadly"/>
   </properties>
   <data encoding="csv">

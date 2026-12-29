@@ -16,18 +16,14 @@ public class WallJumpState : BaseState
         _ctx.AudioSource.Play();
 
         if(!_ctx.HasWallJumpCombo && Mathf.Abs(_ctx.Rb.linearVelocity.y) > 1)
-            _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x, _ctx.Rb.linearVelocity.y/Mathf.Log10(Mathf.Abs(_ctx.Rb.linearVelocity.y*10)));
+            _ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x, _ctx.Rb.linearVelocity.y/1.5f);
         else if(_ctx.HasWallJumpCombo)_ctx.Rb.linearVelocity = new Vector2(_ctx.Rb.linearVelocity.x * 1.5f, _ctx.Rb.linearVelocity.y);
         
-        //Debug.Log("WALLJUMP");
         if(_ctx.HasWallJumpCombo){
             _stateTimeCounter = _ctx.PlayerData.WallJumpControlTime *3/4;
         }else{
             _stateTimeCounter = 0;
         }
-
-        _ctx.WallJumpCombo = false;
-
 
         WallJump();
 

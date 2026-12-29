@@ -10,10 +10,8 @@ Texture2D:
   m_ImageContentsHash:
     serializedVersion: 2
     Hash: ded86d36245e160a7e5d2b61c073b137
-  m_ForcedFallbackFormat: 4
-  m_DownscaleFallback: 0
   m_IsAlphaChannelOptional: 1
-  serializedVersion: 2
+  serializedVersion: 4
   m_Width: 896
   m_Height: 633
   m_CompleteImageSize: 1701504
@@ -65,15 +63,15 @@ MonoBehaviour:
   description: The templates for levels
   preview: {fileID: -233866561629911269}
   dependencies:
-  - dependency: {fileID: 2613229427348676502, guid: 741d6900d1df97b4ca1afef0e1374f9d, type: 3}
-    instantiationMode: 0
+  - dependency: {fileID: 11400000, guid: 27022c45f9e93b74d80b05218e7e5682, type: 2}
+    instantiationMode: 1
   - dependency: {fileID: 1040251319711072708, guid: 900c1ee5279acca4eb3ee94bc1c6dd7e, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 7400000, guid: 20c28a24462b7fd48ac9231b5ec4b0bd, type: 2}
     instantiationMode: 1
   - dependency: {fileID: 2800000, guid: 10f89d469ed46ec46a968cc54dd3519a, type: 3}
     instantiationMode: 0
-  - dependency: {fileID: 2800000, guid: 5a500ca75c28da845a00ae319fbabd80, type: 3}
+  - dependency: {fileID: 2800000, guid: d303f0ed1907b8c4daaa276841ddc90e, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 9100000, guid: d874c794a511c2e4e8209a6a4c4450a8, type: 2}
     instantiationMode: 0
@@ -89,7 +87,7 @@ MonoBehaviour:
     instantiationMode: 1
   - dependency: {fileID: 2800000, guid: 5c1e24bea89729e4a8ed25e26a432f84, type: 3}
     instantiationMode: 0
-  - dependency: {fileID: 2800000, guid: 6a75ed5c76a902645a34b7478ee98bde, type: 3}
+  - dependency: {fileID: 2800000, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 2002172353350797210, guid: d3de4b21fe0fe4141b5f676060715685, type: 3}
     instantiationMode: 0
@@ -101,6 +99,8 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: -2253911629886400664, guid: e87b4b29b8b96e14f89f20eed298ab5a, type: 3}
     instantiationMode: 0
+  - dependency: {fileID: 8400000, guid: f10adff30b6536a429a7ae82a1060947, type: 2}
+    instantiationMode: 1
   - dependency: {fileID: 2800000, guid: 6c12007ffd55e7c47b14aff625f43492, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 47b0c8cbcd450124abdb1b62fb7f5806, type: 3}
@@ -109,11 +109,11 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 7eaab648006558044a9680311037b8f9, type: 3}
     instantiationMode: 0
-  - dependency: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - dependency: {fileID: 7106049329295188248, guid: 9a03df20c20a0d6428bba31bf75f661a, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 1804049331300437832, guid: b8bc6e6007f867144964db6371eef947, type: 3}
     instantiationMode: 0
-  - dependency: {fileID: 2800000, guid: 74e02313339db5c4ab3beab06c2380d5, type: 3}
+  - dependency: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: cb4fc752a027759479aa10a2a1e3209f, type: 3}
     instantiationMode: 0
@@ -137,6 +137,8 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: 8300000, guid: 5047f4f2cbbea6c4ca7134e09280704e, type: 3}
     instantiationMode: 1
+  - dependency: {fileID: -2253911629886400664, guid: 7326554f56f606949a86978b70f5a833, type: 3}
+    instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 3028dc075ba8c584d9bc7d1e0255e038, type: 3}
     instantiationMode: 1
   - dependency: {fileID: 9100000, guid: 65c40372504df0c479afd263bd56cc96, type: 2}
@@ -173,21 +175,19 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: 24100000, guid: 4fbb8c2231de7fb46aa4edd2e77acd1e, type: 2}
     instantiationMode: 0
-  - dependency: {fileID: 2800000, guid: 9c61f7c9d0b7b8b4f9d2350b73289e23, type: 3}
-    instantiationMode: 0
   - dependency: {fileID: 2800000, guid: be71706bc979d5240bf156bfdfee0ae6, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 8300000, guid: d296be12fe3278142b891359727c6d06, type: 3}
     instantiationMode: 1
   - dependency: {fileID: 2800000, guid: f375a935d0c38f84d94844236012f26c, type: 3}
     instantiationMode: 0
+  - dependency: {fileID: 2800000, guid: 9c61f7c9d0b7b8b4f9d2350b73289e23, type: 3}
+    instantiationMode: 0
   - dependency: {fileID: 7400000, guid: 9b1b7a47420e4c74ab26af2910d84541, type: 2}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 04f2711270cd5b64099d2ca2f99529de, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 139b83464b859cd429d0370dc816028c, type: 3}
-    instantiationMode: 0
-  - dependency: {fileID: 2800000, guid: 7c0d1bcd57aee7046bf2305d577b597a, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: caf6fde02fe2a9d4ab6efd9d5d3e05a3, type: 3}
     instantiationMode: 0
@@ -197,9 +197,9 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: 8426838625602667621, guid: e345eb1fcb5a01b4ba46b50d6ab575fe, type: 3}
     instantiationMode: 0
+  - dependency: {fileID: 11400000, guid: c7f0c33ac8d54c64583c09d24c3d3f46, type: 2}
+    instantiationMode: 1
   - dependency: {fileID: 2800000, guid: be74ef8aaab1a88479be3b4d424059c6, type: 3}
-    instantiationMode: 0
-  - dependency: {fileID: 2800000, guid: 1812f7b121c0bb64d87dde09e2745244, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 672696fcd6aec9d4c84945fa59765f64, type: 3}
     instantiationMode: 0
@@ -211,6 +211,8 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 428de70370df69d45bd4c0025b7ba36e, type: 3}
     instantiationMode: 0
+  - dependency: {fileID: 10900000, guid: 120e837942ebe5b47af0db7e3128f9cc, type: 3}
+    instantiationMode: 1
   - dependency: {fileID: 7400000, guid: 131324c4474bc92469ac8ab411a6ab73, type: 2}
     instantiationMode: 1
   - dependency: {fileID: 3388164707847515006, guid: 77519d0ddeb5ba640b410d9c1b407e72, type: 3}
@@ -235,6 +237,8 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: a74c42952d73c4546a04bd4a45945a9d, type: 3}
     instantiationMode: 0
+  - dependency: {fileID: 2100000, guid: eddbd5a9e26eeea4d9cb6eaa381f3749, type: 2}
+    instantiationMode: 0
   - dependency: {fileID: 4199312128301632579, guid: 50721f31afe910b4d8bfa8159c71eb92, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: a55bed39739ff0146905ebaed9be6756, type: 3}
@@ -243,33 +247,31 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: 7400000, guid: 8c1776355bd660649baee33129ce2e5a, type: 2}
     instantiationMode: 0
-  - dependency: {fileID: 2800000, guid: 17fd7d74524d4cc4ea612a100880d012, type: 3}
-    instantiationMode: 0
   - dependency: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
     instantiationMode: 0
+  - dependency: {fileID: 2800000, guid: 17fd7d74524d4cc4ea612a100880d012, type: 3}
+    instantiationMode: 0
+  - dependency: {fileID: 11400000, guid: c99903c57616a2b49b89b6dfa0f28a27, type: 2}
+    instantiationMode: 1
   - dependency: {fileID: 2800000, guid: ee148e281f3c41c5b4ff5f8a5afe5a6c, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 4b067eecf35a3d64a9f438f92e7aab89, type: 3}
     instantiationMode: 0
-  - dependency: {fileID: 2800000, guid: 087b8776f4a9abe4b8d8e95bb358770e, type: 3}
-    instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 3e20a6306ae08e34f970de090c3a1cd1, type: 3}
     instantiationMode: 0
-  - dependency: {fileID: 2800000, guid: 188dfe7e559f13248ba2c41eb5a59328, type: 3}
-    instantiationMode: 1
   - dependency: {fileID: -2253911629886400664, guid: 350c4799125d24e448fbe53510dab1a6, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 7400000, guid: 3ee1be62bfcef5042a5adbc432b775e0, type: 2}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: b641e1f76e637e04aa26c525d514166e, type: 3}
     instantiationMode: 0
-  - dependency: {fileID: 2800000, guid: 2dff9b88ceab4874295132c6693eb3ff, type: 3}
-    instantiationMode: 0
   - dependency: {fileID: 7400000, guid: c90bef5d374a15c47a75ac31c6593abf, type: 2}
     instantiationMode: 0
   - dependency: {fileID: 7400000, guid: 90f6dc54f0947a0479aa2f7cb70fae9a, type: 2}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 34e3a951dcd02034f84a7c5bea7f2738, type: 3}
+    instantiationMode: 0
+  - dependency: {fileID: 2800000, guid: 64af869cd8a387a4490fa7fcae705c77, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 7400000, guid: 17ce77f8badab904fac901950b3047bf, type: 2}
     instantiationMode: 0
@@ -281,18 +283,22 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 809fd3ca164fc464ba74bcef836513ac, type: 3}
     instantiationMode: 0
+  - dependency: {fileID: 8300000, guid: de3d681f0ed438c4ba85ccc0503c7481, type: 3}
+    instantiationMode: 1
   - dependency: {fileID: 838244944257379868, guid: f83b24fdb37b2f84f8c6b407792d8cd6, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 11400000, guid: e91a017f7e7904c4a85dad14b3325be7, type: 2}
     instantiationMode: 1
   - dependency: {fileID: 5915910209432438794, guid: 2eb3f3f39e3b6a74fb56b29826dcfce0, type: 3}
     instantiationMode: 0
-  - dependency: {fileID: 2800000, guid: 458e7b814bb7dca43a3cb9017cf8e70f, type: 3}
-    instantiationMode: 0
   - dependency: {fileID: 2800000, guid: d1610599218d48042bffac0712c379a6, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 44d8f279ef345c442ae875caa0c26731, type: 3}
     instantiationMode: 0
+  - dependency: {fileID: 8400000, guid: ab59c7236eee896439a1abb4e472ed80, type: 2}
+    instantiationMode: 1
+  - dependency: {fileID: 8400000, guid: 8e3753d6ed5729a47a89d3ef93a8a4a9, type: 2}
+    instantiationMode: 1
   - dependency: {fileID: 9100000, guid: 63f8138b172b7a94d8fb13acc5d80b23, type: 2}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 191e9a1fa59453a4998f87d03e04a4c3, type: 3}
@@ -301,7 +307,13 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: f920addac480add4c99e64df920b61a3, type: 3}
     instantiationMode: 0
+  - dependency: {fileID: 8801459047270318101, guid: b7805ddc114345d49a03984b21344625, type: 3}
+    instantiationMode: 0
   - dependency: {fileID: 11400000, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
+    instantiationMode: 1
+  - dependency: {fileID: -5475051401550479605, guid: 47b2705484c49c243a68b02fe61b0c25, type: 3}
+    instantiationMode: 1
+  - dependency: {fileID: 11400000, guid: 4c8c200a4805a424692728f9be7e4d9d, type: 2}
     instantiationMode: 1
   - dependency: {fileID: -944628639613478452, guid: 7eb844b7c15f1c3428e460bdf7ccc635, type: 3}
     instantiationMode: 1
@@ -327,14 +339,10 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: 8300000, guid: d07714901d93d034ab0299944f26596f, type: 3}
     instantiationMode: 1
-  - dependency: {fileID: 2800000, guid: 25f53dcbcbae8f94492521d677797a09, type: 3}
-    instantiationMode: 0
   - dependency: {fileID: 8300000, guid: 52ea665d3344f1b40b0bad35cf3ede74, type: 3}
     instantiationMode: 1
   - dependency: {fileID: 2800000, guid: 4cc6aa9aa8107734da22c80d289cff98, type: 3}
     instantiationMode: 0
-  - dependency: {fileID: 2800000, guid: f20112bdeec2e8d4d9f80e8390e37263, type: 3}
-    instantiationMode: 1
   - dependency: {fileID: 7400000, guid: cb3310797e6c6cc47a14c39676de55ad, type: 2}
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: cfa9b832ea5877745a96e61e8ffaeca2, type: 3}
@@ -347,14 +355,18 @@ MonoBehaviour:
     instantiationMode: 0
   - dependency: {fileID: 2800000, guid: 5fc2490d4f2941f4ca46f33e329cf3d7, type: 3}
     instantiationMode: 0
+  - dependency: {fileID: 2800000, guid: 57da91ef0c2a5489891995dc81537253, type: 3}
+    instantiationMode: 1
+  - dependency: {fileID: 8300000, guid: 21dbc6d19f83936448005440c31e61cf, type: 3}
+    instantiationMode: 1
   - dependency: {fileID: 2800000, guid: 44c7ea65f1f17894da299b2503b9835d, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 12800000, guid: e3265ab4bf004d28a9537516768c1c75, type: 3}
     instantiationMode: 1
   - dependency: {fileID: 2800000, guid: 638fde86cb8b41e40ae2ba7f18d648c7, type: 3}
     instantiationMode: 0
-  - dependency: {fileID: 11400000, guid: 27022c45f9e93b74d80b05218e7e5682, type: 2}
-    instantiationMode: 1
+  - dependency: {fileID: 2613229427348676502, guid: 741d6900d1df97b4ca1afef0e1374f9d, type: 3}
+    instantiationMode: 0
   templatePipeline: {fileID: 0}
   badge: {fileID: 2800000, guid: 8addcacd727c99249b456aeeaf422a81, type: 3}
   addToDefaults: 0

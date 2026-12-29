@@ -11,7 +11,6 @@ public class RapelState : BaseState{
 
     public override void EnterState()
     {
-        _ctx.WallJumpCounter = 0;
         _ctx.Rb.linearVelocity = new Vector2(0, _ctx.Rb.linearVelocity.y);
         
     }
@@ -32,7 +31,6 @@ public class RapelState : BaseState{
 
     public override void QuitState()
     {
-        _ctx.WallJumpCounter = _ctx.PlayerData.WallJumpControlTime + 1;
     }
 
     public override void CheckSwitchState()
