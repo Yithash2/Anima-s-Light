@@ -11,7 +11,9 @@ public class GroundState : BaseState{
     public override void EnterState()
     {
         _ctx.IsJumping = false;
-
+        
+        _ctx.JumpCount = 0;
+        
         _ctx.IsWallJumping = false;
 
         if (_currentSubState != null)
@@ -32,12 +34,13 @@ public class GroundState : BaseState{
 
         CheckSwitchState();
 
-        
+       
     }
 
 
     public override void QuitState()
     {
+        _ctx.JumpCount = 1;
     }
 
     public override void CheckSwitchState()

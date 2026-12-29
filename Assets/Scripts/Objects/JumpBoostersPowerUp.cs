@@ -17,6 +17,7 @@ public class JumpBoostersPowerUp : MonoBehaviour
     private PlayerStateMachine Player;
     private bool _isActivated = true;
     private float _jumpCounter = 0f;
+    private bool _playerDetected;
     private float resetCounter = 0f;
     private CircleCollider2D _collider;
     private float _radius;
@@ -33,50 +34,37 @@ public class JumpBoostersPowerUp : MonoBehaviour
     {
         if (collider.CompareTag(playerTag) && _isActivated)
         {
-            Player.JumpPressedBufferCounter = 0;
-            //if (Player.Rb.velocity.y < 0) Player.Rb.velocity = new Vector2(Player.Rb.velocity.x, Player.Rb.velocity.y / 2f);
-            Player.ResetJump();
+            //Player.JumpPressedBufferCounter = 0;
+            _playerDetected = true;
+            Player.JumpCount = 0;
             _jumpCounter = 0;
+
+            CheckIfJumped();
         }
     }
 
-    void OnTriggerStay2D(Collider2D collider)
+    /*void OnTriggerStay2D(Collider2D collider)
     {
         if (collider.CompareTag(playerTag) && _isActivated)
         {
             if(collider.bounds.min.y > transform.position.y) _playerBeenAbove = true;
             
-            if (_jumpCounter < JumpTime)
-            {
-                Player.CoyoteCounter = 0;
-                if (Player.JumpCount > 0)
-                {
-                    DeActivatePowerUp();
-                }
-
-                _jumpCounter += Time.deltaTime;
-            }
-            else
-            {
-                //Player.JumpCount = 1;
-            }
+            
         }
-    }
+    }*/
 
     void OnTriggerExit2D(Collider2D collider)
     {
-        if (collider.CompareTag("Player"))
+        if (collider.CompareTag("Player") && _isActivated)
         {
-            if (_jumpCounter < JumpTime)
+            if (_playerDetected)
             {
-                Player.CoyoteCounter = 0;
-                if (Player.JumpCount > 0)
-                {
-                    DeActivatePowerUp();
-                }
-
-                _jumpCounter += Time.deltaTime;
+                CheckIfJumped();
+                
+                _playerDetected = false;
+                Player.JumpCount = 1;
             }
+            
         }
     }
     
@@ -104,7 +92,35 @@ public class JumpBoostersPowerUp : MonoBehaviour
         else
         {
             resetCounter = 0f;
-            //UpdateColliderRadius();
+
+            CheckIfJumped();
+        }
+    }
+
+    void CheckIfJumped()
+    {
+        if (_playerDetected)
+        {
+            if (_jumpCounter < JumpTime)
+            {
+                _jumpCounter += Time.deltaTime;
+                if (Player.JumpCount > 0)
+                {
+                    Player.transform.position = new Vector3(Player.transform.position.x, transform.position.y, 0);
+                    DeActivatePowerUp();
+                    _playerDetected = false;
+                    Player.JumpCount = 1;
+                }
+                else
+                {
+                    Player.CoyoteCounter = 0;
+                }
+            }
+            else
+            {
+                _playerDetected = false;
+                Player.JumpCount = 1;
+            }
         }
     }
 
@@ -116,6 +132,7 @@ public class JumpBoostersPowerUp : MonoBehaviour
 
     void DeActivatePowerUp()
     {
+        _jumpCounter = JumpTime;
         _isActivated = false;
         SpriteRenderer.sprite = DesactivatedSprite;
     }
