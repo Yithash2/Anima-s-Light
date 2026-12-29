@@ -63,6 +63,10 @@ public class ControlState : BaseState
             SwitchState(_factory.Dash());
             return;
         }
+        if (_ctx.JumpPressed && _ctx.CanJump()){
+            SwitchState(_factory.JumpStart());
+            return;
+        }
         if (_ctx.divePressed)
         {
             SwitchState(_factory.Dive());

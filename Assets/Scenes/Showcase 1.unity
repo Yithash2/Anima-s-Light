@@ -20591,6 +20591,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 511149545825875158, guid: d3de4b21fe0fe4141b5f676060715685, type: 3}
+      propertyPath: orthographic size
+      value: 10.1
+      objectReference: {fileID: 0}
     - target: {fileID: 1168957512571582378, guid: d3de4b21fe0fe4141b5f676060715685, type: 3}
       propertyPath: m_UIInputModule
       value: 
@@ -20602,14 +20606,6 @@ PrefabInstance:
     - target: {fileID: 1168957512571582378, guid: d3de4b21fe0fe4141b5f676060715685, type: 3}
       propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: Echap
-      objectReference: {fileID: 0}
-    - target: {fileID: 3116607615457454951, guid: d3de4b21fe0fe4141b5f676060715685, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 1516888342}
-    - target: {fileID: 511149545825875158, guid: d3de4b21fe0fe4141b5f676060715685, type: 3}
-      propertyPath: orthographic size
-      value: 10.1
       objectReference: {fileID: 0}
     - target: {fileID: 1293814753968217826, guid: d3de4b21fe0fe4141b5f676060715685, type: 3}
       propertyPath: m_LocalPosition.x
@@ -20655,6 +20651,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3116607615457454951, guid: d3de4b21fe0fe4141b5f676060715685, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1516888342}
     - target: {fileID: 3362627778527214632, guid: d3de4b21fe0fe4141b5f676060715685, type: 3}
       propertyPath: m_LocalPosition.x
       value: -131

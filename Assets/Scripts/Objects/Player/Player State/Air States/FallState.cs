@@ -33,12 +33,13 @@ public class FallState : BaseState{
     {
          if( _ctx.JumpPressed && _ctx.XInput != 0 && _ctx.CanDashInAir()){
             SwitchState(_factory.Dash()); 
-            return;
-        }else if(_ctx.divePressed){
+         }else if (_ctx.JumpPressed && _ctx.CanJump()){
+             SwitchState(_factory.JumpStart());
+         }else if(_ctx.divePressed){
             SwitchState(_factory.Dive());
-        }else if(_ctx.XInput != 0){
+         }else if(_ctx.XInput != 0){
             SwitchState(_factory.Controlling());
-        }
+         }
 
         
     }

@@ -55,7 +55,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Ajust: 2.74
-    - _DoPaletteSwap: 1
+    - _DoPaletteSwap: 0
     - _HueDistribution: 1
     - _HueShift: 0
     - _InvertColor: 1

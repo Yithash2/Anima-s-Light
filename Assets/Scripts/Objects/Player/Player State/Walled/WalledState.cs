@@ -41,7 +41,7 @@ public class WalledState : BaseState
     {
         if(_ctx.IsSpaced()){
             SwitchState(_factory.Wet());
-        }else if(_ctx.IsGrounded()){
+        }else if(_ctx.IsTouchingGround()){
             SwitchState(_factory.Grounded());
             _ctx.AudioSource.clip = _ctx.AudioClips[3];
             _ctx.AudioSource.Play();

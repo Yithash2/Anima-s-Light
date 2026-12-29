@@ -15,6 +15,8 @@ public class AirState : BaseState
     {
         if( _ctx.JumpPressed && _ctx.XInput != 0 && _ctx.CanDashInAir()){
             SetSubState(_factory.Dash()); 
+        }else if(_ctx.JumpPressed && _ctx.CanJump()){
+            SetSubState(_factory.JumpStart());
         }else if(_ctx.divePressed && _ctx.Rb.linearVelocity.y < 0){
             SetSubState(_factory.Dive());
         }else if(_ctx.XInput != 0){
@@ -59,7 +61,7 @@ public class AirState : BaseState
     {
         if(_ctx.IsSpaced()){
             SwitchState(_factory.Wet());
-        }else if(_ctx.IsGrounded()){
+        }else if(_ctx.IsTouchingGround()){
             SwitchState(_factory.Grounded());
         }else if(_ctx.IsWalled() && (_ctx.IsWallJumping || (_ctx.XInput != 0)))
         {

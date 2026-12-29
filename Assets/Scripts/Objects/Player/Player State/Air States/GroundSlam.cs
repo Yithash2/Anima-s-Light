@@ -83,6 +83,13 @@ public class GroundSlamState : BaseState
 
             return;
         }
+
+        if (_ctx.XInput != 0 && _ctx.JumpPressed && _ctx.CanDashInAir())
+        {
+            SwitchState(_factory.Dash());
+        }else if (_ctx.JumpPressed && _ctx.CanJump()){
+            SwitchState(_factory.JumpStart());
+        }
         
         if (!(_ctx.DivePerformed || _ctx.divePressed))
         {

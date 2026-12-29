@@ -80,7 +80,7 @@ public class WetState : BaseState
     public override void CheckSwitchState()
     {
         if(!_ctx.IsSpaced()){
-            if (_ctx.IsGrounded()) SwitchState(_factory.Grounded());
+            if (_ctx.IsTouchingGround()) SwitchState(_factory.Grounded());
             else if (_ctx.IsWalled()) SwitchState(_factory.Walled());
             else{
                 _ctx.HitStop(40, 0.15f);

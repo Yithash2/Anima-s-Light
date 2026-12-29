@@ -262,14 +262,12 @@ public class PlayerStateMachine : MonoBehaviour
         if (IsDead) return;
         
 
-        if(!Physics2D.OverlapBox(_groundCheck.position, _checkSize, 0, GroundLayer)){
-            if(_jumpCount < 1){
-                CoyoteTimer();
-            }
-                
-        }else
+        if(!IsTouchingGround()){
+            CoyoteTimer();
+        }
+        else
         {
-            ResetJump();
+            _coyoteCounter = 0;
         }
 
         if (CanAutoStep() && _xInput != 0 && (_isDashing || _rb.linearVelocity.y < 5))
@@ -621,9 +619,7 @@ public class PlayerStateMachine : MonoBehaviour
         float _dynamicCoyoteTime = (Mathf.Abs(_rb.linearVelocity.x) > 20)? (Mathf.Sqrt(Mathf.Sign(_rb.linearVelocity.x)*_rb.linearVelocity.x -20)/10+CoyoteTime) : CoyoteTime;
         if(_coyoteCounter < _dynamicCoyoteTime){
             _coyoteCounter += Time.deltaTime;
-            _jumpCount = 0;
         }else{
-           _jumpCount = 1;
         }
 
     }
